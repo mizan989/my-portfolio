@@ -42,9 +42,20 @@
 .about-meta .value.avail{ color:var(--moss); }
 
 @media (max-width:860px){
-  .about-grid{ grid-template-columns:1fr; }
-  .about-photo-wrap{ max-width:280px; }
-  .about-meta{ grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+  .about-grid{
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+  .about-photo-wrap{
+    width:100%;
+    max-width:100%;
+  }
+  .about-meta{
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:24px;
+    margin-top:28px;
+    padding-top:24px;
+  }
 }
 
 /* ==========================================================================

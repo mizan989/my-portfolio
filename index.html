@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Md Mizan — Cybersecurity Student &amp; Builder</title>
+  <title>Md Mizan - Cybersecurity Student &amp; Builder</title>
   <meta name="description"
     content="Portfolio of Md Mizan — cybersecurity student, Linux enthusiast, and builder based in Kolkata, India.">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -39,20 +39,28 @@
   <!-- ============ NAV ============ -->
   <nav class="nav">
     <a href="#top" class="nav-mark"><span class="dot"></span>Mizan</a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
+      <div class="nav-drawer-header">
+        <span class="nav-drawer-title">Navigation</span>
+      </div>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Work</a>
       <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
+      <div class="nav-drawer-footer">
+        <a href="#resume" class="nav-drawer-cta">Resume <span>&rarr;</span></a>
+      </div>
     </div>
     <div class="nav-right">
       <a href="#resume" class="nav-cta magnetic">Resume</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
 
   <main>
 
@@ -115,7 +123,7 @@
         <h2 class="section-title reveal">Who I am</h2>
         <div class="about-grid">
           <div class="about-photo-wrap reveal">
-            <img src="https://avatars.githubusercontent.com/u/117504393?v=4" alt="Md Mizan">
+            <img src="assets/img/me.png" alt="Md Mizan">
             <span class="about-photo-tag">Kolkata, IN</span>
           </div>
           <div class="about-text reveal">
