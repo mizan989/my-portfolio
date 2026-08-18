@@ -1,23 +1,17 @@
-# Md Mizan — Portfolio (v2)
+# Md Mizan — Portfolio
 
 A redesign of the original terminal-themed portfolio: same content (about,
 skills, projects, journey, resume, contact), a new minimalist visual
 identity, smooth scrolling, and a few parallax touches — built with plain
 HTML/CSS/JS across a proper multi-file structure (no build step needed).
 
-## ✨ What changed from the original
+## ✨ What does it have?
 
-- **New visual direction** — light "paper + signal blue" theme instead of
+- **Visual direction** — light "paper + signal blue" theme instead of
   the dark green hacker-terminal look. Type is set in Space Grotesk (display),
   Inter (body), and IBM Plex Mono (data/labels).
 - **Multi-file structure** — HTML, CSS, and JS are split into focused files
   instead of one giant `index.html`.
-- **Lenis** smooth scrolling (loaded from CDN, `js/lenis-init.js`).
-- **Animate UI / Inspira UI–style interactions**, hand-built in vanilla
-  CSS/JS since the project has no bundler: spotlight cards, magnetic
-  buttons, 3D project-card tilt, scroll-reveal, a blueprint-grid parallax
-  hero, a marquee skills ticker, and an animated "signal panel" in the
-  hero.
 - **Parallax** — the hero's dot-grid and accent blobs drift on scroll, the
   About photo shifts as you scroll past it, the hero signal panel tilts
   with the pointer, and project cards tilt in 3D on hover.
@@ -60,23 +54,6 @@ details — comes straight from the original repo.
     ├── contact-form.js     # Formspree submit handler
     ├── easter-eggs.js       # Ctrl+K command palette + konami code
     └── main.js               # small glue (footer year, etc.)
-```
-
-## 🚀 Running locally
-
-No build tools required — it's static HTML/CSS/JS.
-
-**Option 1 — just open it**
-Double-click `index.html`, or drag it into a browser tab.
-
-**Option 2 — serve it** (recommended, avoids any `file://` quirks)
-```bash
-python -m http.server 5500
-# then visit http://localhost:5500
-```
-or with Node:
-```bash
-npx serve .
 ```
 
 ## ⚙️ Customization
