@@ -21,7 +21,7 @@ HTML/CSS/JS across a proper multi-file structure (no build step needed).
   code easter egg is still there too.
 
 All real content — bio, skills, timeline, the projects (LooseNotion,
-CyberSentinel, NoVAult, CalcVerse, NeoWeather), resume file, and contact
+CyberSentinel, NoVAult, CalcVerse, Skylio), resume file, and contact
 details — comes straight from the original repo.
 
 ## 📁 Project structure
