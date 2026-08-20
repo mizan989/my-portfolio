@@ -369,43 +369,62 @@
     <section id="contact" class="dark-zone contact-section">
       <div class="section-inner">
         <div class="contact-grid">
-          <div class="reveal">
-            <p class="contact-lede">Have a project, a question, or just want to <span class="accent">say hi?</span></p>
-            <form id="contact-form" class="contact-form" action="https://formspree.io/f/mqerdqpk" method="POST">
+          
+          <div class="contact-left reveal">
+            <span class="contact-label mono">Contact</span>
+            <h2 class="contact-heading">Let's start a conversation.</h2>
+            <p class="contact-text">
+              Whether you have an opportunity, a project idea, or just want to talk about systems, security, and Linux — my inbox is always open.
+            </p>
+
+            <div class="contact-email-row">
+              <a href="mailto:mizanmuhammad20@gmail.com" class="direct-email-link">
+                <span class="email-text mono">mizanmuhammad20@gmail.com</span>
+              </a>
+              <button type="button" id="copy-email-btn" class="copy-pill mono" aria-label="Copy email address">
+                <span class="copy-text">copy</span>
+              </button>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/mizan989" target="_blank" rel="noopener" class="contact-social-link">
+                <span>GitHub</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/mizann989" target="_blank" rel="noopener" class="contact-social-link">
+                <span>LinkedIn</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+              <a href="https://www.instagram.com/mizanmohammadd" target="_blank" rel="noopener" class="contact-social-link">
+                <span>Instagram</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-right reveal">
+            <form id="contact-form" class="minimal-form" action="https://formspree.io/f/mqerdqpk" method="POST">
               <div class="field">
-                <label for="f-name">Name</label>
-                <input id="f-name" type="text" name="name" placeholder="Your name" required>
+                <label for="f-name" class="mono">Name</label>
+                <input id="f-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="f-email">Email</label>
-                <input id="f-email" type="email" name="email" placeholder="you@example.com" required>
+                <label for="f-email" class="mono">Email</label>
+                <input id="f-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
               </div>
               <div class="field">
-                <label for="f-subject">Subject</label>
-                <input id="f-subject" type="text" name="subject" placeholder="What's this about?">
+                <label for="f-message" class="mono">Message</label>
+                <textarea id="f-message" name="message" rows="4" placeholder="Your message..." required></textarea>
               </div>
-              <div class="field">
-                <label for="f-message">Message</label>
-                <textarea id="f-message" name="message" placeholder="Tell me a bit about it..." required></textarea>
+              <div class="form-action">
+                <button type="submit" id="contact-submit-btn" class="btn btn-primary magnetic">
+                  <span>Send Message &rarr;</span>
+                </button>
               </div>
-              <button type="submit" class="btn btn-primary magnetic"><span>Send Message</span></button>
-              <p id="form-status" class="contact-status"></p>
+              <p id="form-status" class="form-status mono"></p>
             </form>
           </div>
 
-          <div class="contact-side reveal">
-            <h4>Elsewhere</h4>
-            <div class="social-row">
-              <a href="https://github.com/mizan989" target="_blank" rel="noopener" class="social-link"><span
-                  class="ic">GH</span>GitHub</a>
-              <a href="https://www.instagram.com/mizanmohammadd" target="_blank" rel="noopener"
-                class="social-link"><span class="ic">IG</span>Instagram</a>
-              <a href="https://www.linkedin.com/in/mizann989" target="_blank" rel="noopener" class="social-link"><span
-                  class="ic">IN</span>LinkedIn</a>
-              <a href="mailto:mizanmuhammad20@gmail.com" class="social-link"><span
-                  class="ic">&#9993;</span>mizanmuhammad20@gmail.com</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
