@@ -1,6 +1,6 @@
 /* ==========================================================================
    PROJECT MODAL & HOVER POPUP (js/modal.js)
-   Concise zero-scroll project data and dynamic binding.
+   Concise zero-scroll project data, Lenis scroll lock, and dynamic binding.
    ========================================================================== */
 
 (function () {
@@ -121,7 +121,6 @@
     const indexEl = document.getElementById('pm-index');
     const diffEl = document.getElementById('pm-diff');
     const titleEl = document.getElementById('pm-title');
-    const subtitleEl = document.getElementById('pm-subtitle');
     const urlEl = document.getElementById('pm-screenshot-url');
     const imgEl = document.getElementById('pm-active-img');
     const fallbackEl = document.getElementById('pm-active-fallback');
@@ -145,7 +144,6 @@
         diffEl.className = `pm-diff ${project.diffClass}`;
       }
       if (titleEl) titleEl.textContent = project.title;
-      if (subtitleEl) subtitleEl.textContent = project.subtitle;
       if (urlEl) urlEl.textContent = project.demo.replace(/^https?:\/\//, '');
       if (descEl) descEl.textContent = project.overview;
 
@@ -208,16 +206,30 @@
         imgEl.src = candidatePaths[0];
       }
 
+      // Freeze Lenis smooth scrolling without modifying document scroll position
+      if (window.__lenis && typeof window.__lenis.stop === 'function') {
+        window.__lenis.stop();
+      }
+      if (window.lenis && typeof window.lenis.stop === 'function') {
+        window.lenis.stop();
+      }
+
       // Show overlay
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+
+      // Resume Lenis smooth scrolling
+      if (window.__lenis && typeof window.__lenis.start === 'function') {
+        window.__lenis.start();
+      }
+      if (window.lenis && typeof window.lenis.start === 'function') {
+        window.lenis.start();
+      }
     }
 
     // Attach click triggers to all project cards
@@ -252,6 +264,27 @@
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) closeModal();
     });
+
+    // Prevent background wheel propagation
+    overlay.addEventListener('wheel', (e) => {
+      const scrollable = e.target.closest('.pm-body');
+      if (scrollable && scrollable.scrollHeight > scrollable.clientHeight) {
+        const isAtTop = scrollable.scrollTop === 0 && e.deltaY < 0;
+        const isAtBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight && e.deltaY > 0;
+        if (isAtTop || isAtBottom) {
+          e.preventDefault();
+        }
+      } else {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Prevent background touch scrolling on mobile
+    overlay.addEventListener('touchmove', (e) => {
+      if (!e.target.closest('.pm-body')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && overlay.classList.contains('open')) {
