@@ -29,16 +29,21 @@
 
   const commands = {
     help: () =>
-      'Available: help, about, skills, projects, resume, contact, whoami, ls, clear',
+      'Available: help, about, skills, projects, resume, contact, privacy, whoami, ls, clear',
     about: () =>
       'Md Mizan — Cybersecurity student & builder based in Kolkata, India.',
     skills: () => 'Python, JavaScript, TypeScript, Bash, SQL, Linux, AWS, Azure, Docker.',
     whoami: () => 'mizan',
-    ls: () => 'about.txt  skills.txt  projects/  resume.pdf  contact.txt',
+    ls: () => 'about.txt  skills.txt  projects/  resume.pdf  contact.txt  privacy.html',
     projects: () => {
       window.location.hash = '#projects';
       close();
       return 'Opening projects…';
+    },
+    privacy: () => {
+      close();
+      window.location.href = 'privacy.html';
+      return 'Navigating to Privacy Policy…';
     },
     loosenotion: () => {
       close();
