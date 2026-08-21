@@ -1,0 +1,271 @@
+/* ==========================================================================
+   PROJECT MODAL & HOVER POPUP (js/modal.js)
+   Concise zero-scroll project data and dynamic binding.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const PROJECTS_DATA = {
+    loosenotion: {
+      id: 'loosenotion',
+      index: '01 / LooseNotion',
+      title: 'LooseNotion',
+      subtitle: 'Full-Stack Collaborative Workspace & Document Editor',
+      difficulty: 'Advanced',
+      diffClass: 'diff-advanced',
+      category: 'Productivity',
+      overview: 'Real-time collaborative workspace replicating Notion with nested page trees, markdown support, and instant slash commands.',
+      features: [
+        'Dynamic block editor with instant slash commands (/h1, /todo, /code)',
+        'Infinite recursive page hierarchy with drag-and-drop tree navigation',
+        'Row-Level Security (RLS) policies via Supabase Auth & PostgreSQL'
+      ],
+      tags: ['Next.js', 'React', 'Supabase', 'TypeScript', 'Tailwind', 'PostgreSQL'],
+      github: 'https://github.com/mizan989/LooseNotion.git',
+      demo: 'https://loosenotion.vercel.app/',
+      icon: '📝',
+      screenshot: 'assets/img/loosenotion.png'
+    },
+
+    cybersentinel: {
+      id: 'cybersentinel',
+      index: '02 / CyberSentinel',
+      title: 'CyberSentinel',
+      subtitle: 'Automated Network Vulnerability Scanner & CVE Reporter',
+      difficulty: 'Intermediate',
+      diffClass: 'diff-intermediate',
+      category: 'Security Tooling',
+      overview: 'Automated network security scanner executing Nmap discovery sweeps, live CVE correlation against NVD feeds, and executive PDF audits.',
+      features: [
+        'Automated subnet sweeps and targeted TCP/UDP port discovery via Nmap',
+        'Live CVE vulnerability mapping against known NVD security feeds',
+        'Automated executive PDF security reports with mitigation advisories'
+      ],
+      tags: ['Python', 'Flask', 'Nmap', 'Docker', 'CVE Mapping', 'ReportLab'],
+      github: 'https://github.com/mizan989/CyberSentinel.git',
+      demo: 'https://cybersentinel-mizan.onrender.com/',
+      icon: '🛡️',
+      screenshot: 'assets/img/cybersentinel.png'
+    },
+
+    novault: {
+      id: 'novault',
+      index: '03 / NoVAult',
+      title: 'NoVAult',
+      subtitle: 'Zero-Knowledge Client-Side Encrypted Password Manager',
+      difficulty: 'Intermediate',
+      diffClass: 'diff-intermediate',
+      category: 'Cryptography',
+      overview: 'Zero-knowledge client-side encrypted password manager using Argon2id key derivation and AES-256-GCM authenticated encryption.',
+      features: [
+        'Zero-knowledge encryption: Keys derive client-side and never leave device',
+        'Military-grade AES-256-GCM authenticated vault item encryption',
+        'Built-in breach detection, password strength analyzer, and auto-lock'
+      ],
+      tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'AES-256', 'Argon2id'],
+      github: 'https://github.com/mizan989/novault.git',
+      demo: 'https://novault.vercel.app/',
+      icon: '🔐',
+      screenshot: 'assets/img/novault.png'
+    },
+
+    calcverse: {
+      id: 'calcverse',
+      index: '04 / CalcVerse',
+      title: 'CalcVerse',
+      subtitle: 'Modern Responsive Scientific Calculator & Tape',
+      difficulty: 'Beginner',
+      diffClass: 'diff-beginner',
+      category: 'Web Utility',
+      overview: 'Aesthetic scientific calculator application with algebraic expression parsing, persistent calculation history tape, and custom themes.',
+      features: [
+        'Full scientific suite: Trigonometry, logarithms, factorials, constants',
+        'Persistent calculation history roll with 1-click recall into equation',
+        'Responsive keyboard input support with sanitized Math.js evaluation'
+      ],
+      tags: ['React', 'Vite', 'Tailwind', 'Math.js', 'LocalStorage'],
+      github: 'https://github.com/mizan989/CalcVerse.git',
+      demo: 'https://mizan989.github.io/CalcVerse/',
+      icon: '🧮',
+      screenshot: 'assets/img/calcverse.png'
+    },
+
+    skylio: {
+      id: 'skylio',
+      index: '05 / Skylio',
+      title: 'Skylio',
+      subtitle: 'Real-Time Meteorological Telemetry & Horizon Theming',
+      difficulty: 'Beginner',
+      diffClass: 'diff-beginner',
+      category: 'Weather Utility',
+      overview: 'Type-forward meteorological telemetry tool featuring dynamic solar horizon lighting, 7-day outlooks, and zero API friction.',
+      features: [
+        'Real-time atmospheric telemetry and 7-day precipitation matrix',
+        'Dynamic solar horizon theming shifting by local sunrise & sunset',
+        'Zero API key friction powered by the open-source Open-Meteo API'
+      ],
+      tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Open-Meteo API'],
+      github: 'https://github.com/mizan989/Skylio.git',
+      demo: 'https://skylio.vercel.app/',
+      icon: '🌤️',
+      screenshot: 'assets/img/skylio.png'
+    }
+  };
+
+  function initModal() {
+    const overlay = document.getElementById('project-modal-overlay');
+    if (!overlay) return;
+
+    const closeBtn = document.getElementById('pm-close-btn');
+    const indexEl = document.getElementById('pm-index');
+    const diffEl = document.getElementById('pm-diff');
+    const titleEl = document.getElementById('pm-title');
+    const subtitleEl = document.getElementById('pm-subtitle');
+    const urlEl = document.getElementById('pm-screenshot-url');
+    const imgEl = document.getElementById('pm-active-img');
+    const fallbackEl = document.getElementById('pm-active-fallback');
+    const fallbackIconEl = document.getElementById('pm-fallback-icon');
+    const fallbackTitleEl = document.getElementById('pm-fallback-title');
+    const fallbackNoteEl = document.getElementById('pm-fallback-note');
+    const descEl = document.getElementById('pm-desc');
+    const featuresEl = document.getElementById('pm-features');
+    const techTagsEl = document.getElementById('pm-tech-tags');
+    const demoBtn = document.getElementById('pm-demo-btn');
+    const githubBtn = document.getElementById('pm-github-btn');
+
+    function openModal(projectId) {
+      const project = PROJECTS_DATA[projectId];
+      if (!project) return;
+
+      // Populate text content
+      if (indexEl) indexEl.textContent = project.index;
+      if (diffEl) {
+        diffEl.textContent = project.difficulty;
+        diffEl.className = `pm-diff ${project.diffClass}`;
+      }
+      if (titleEl) titleEl.textContent = project.title;
+      if (subtitleEl) subtitleEl.textContent = project.subtitle;
+      if (urlEl) urlEl.textContent = project.demo.replace(/^https?:\/\//, '');
+      if (descEl) descEl.textContent = project.overview;
+
+      // Populate Features (3 compact bullets)
+      if (featuresEl) {
+        featuresEl.innerHTML = project.features.map(f => `
+          <div class="pm-feature-item">
+            <span class="pm-feature-dot">&bull;</span>
+            <span>${f}</span>
+          </div>
+        `).join('');
+      }
+
+      // Populate Tech Tags
+      if (techTagsEl) {
+        techTagsEl.innerHTML = project.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      }
+
+      // Populate Links
+      if (demoBtn) demoBtn.href = project.demo;
+      if (githubBtn) githubBtn.href = project.github;
+
+      // Populate Screenshot Image & Fallback
+      const candidatePaths = [
+        `assets/img/${project.id}.png`,
+        `assets/img/${project.id}.jpg`,
+        `assets/img/${project.id}.jpeg`,
+        `assets/img/${project.id}.webp`,
+        `assets/${project.id}.png`,
+        `assets/${project.id}.jpg`,
+        `assets/img/${project.title}.png`
+      ];
+
+      let candidateIndex = 0;
+
+      if (fallbackIconEl) fallbackIconEl.textContent = project.icon;
+      if (fallbackTitleEl) fallbackTitleEl.textContent = project.title + ' Preview';
+      if (fallbackNoteEl) fallbackNoteEl.innerHTML = `Place screenshot at <strong>assets/img/${project.id}.png</strong> to display preview.`;
+
+      if (imgEl) {
+        imgEl.style.display = 'block';
+        if (fallbackEl) fallbackEl.style.display = 'none';
+
+        imgEl.onerror = function () {
+          candidateIndex++;
+          if (candidateIndex < candidatePaths.length) {
+            imgEl.src = candidatePaths[candidateIndex];
+          } else {
+            imgEl.style.display = 'none';
+            if (fallbackEl) fallbackEl.style.display = 'flex';
+          }
+        };
+
+        imgEl.onload = function () {
+          imgEl.style.display = 'block';
+          if (fallbackEl) fallbackEl.style.display = 'none';
+        };
+
+        // Trigger load
+        imgEl.src = candidatePaths[0];
+      }
+
+      // Show overlay
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Attach click triggers to all project cards
+    const cards = document.querySelectorAll('.proj-card');
+    cards.forEach((card, idx) => {
+      let projId = card.getAttribute('data-project');
+      if (!projId) {
+        if (idx === 0) projId = 'loosenotion';
+        else if (idx === 1) projId = 'cybersentinel';
+        else if (idx === 2) projId = 'novault';
+        else if (idx === 3) projId = 'calcverse';
+        else if (idx === 4) projId = 'skylio';
+        card.setAttribute('data-project', projId);
+      }
+
+      const topRow = card.querySelector('.proj-top-row');
+      if (topRow && !topRow.querySelector('.proj-click-cue')) {
+        const cue = document.createElement('span');
+        cue.className = 'proj-click-cue';
+        cue.innerHTML = '<span>explore</span> <span>&rarr;</span>';
+        topRow.appendChild(cue);
+      }
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        e.preventDefault();
+        openModal(projId);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    window.openProjectModal = openModal;
+    window.closeProjectModal = closeModal;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModal);
+  } else {
+    initModal();
+  }
+})();

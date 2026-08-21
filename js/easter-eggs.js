@@ -40,6 +40,31 @@
       close();
       return 'Opening projects…';
     },
+    loosenotion: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('loosenotion');
+      return 'Opening LooseNotion details…';
+    },
+    cybersentinel: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('cybersentinel');
+      return 'Opening CyberSentinel details…';
+    },
+    novault: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('novault');
+      return 'Opening NoVAult details…';
+    },
+    calcverse: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('calcverse');
+      return 'Opening CalcVerse details…';
+    },
+    skylio: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('skylio');
+      return 'Opening Skylio details…';
+    },
     resume: () => {
       window.location.hash = '#resume';
       close();
