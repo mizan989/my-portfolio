@@ -418,6 +418,7 @@
   transform: translateX(-6px);
   transition: opacity .2s var(--ease-out), transform .2s var(--ease-out);
   pointer-events: none;
+  margin-left: auto;
 }
 
 .proj-card:hover .proj-click-cue {

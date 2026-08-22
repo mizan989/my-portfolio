@@ -48,6 +48,7 @@
   transform: translateX(-6px);
   transition: opacity .2s var(--ease-out), transform .2s var(--ease-out);
   pointer-events: none;
+  margin-left: auto;
 }
 
 .proj-card:hover .proj-click-cue {
@@ -82,7 +83,7 @@
   margin-bottom: 20px;
 }
 
-/* Card Bottom Row with links on left and complexity badge on bottom right */
+/* Card Bottom Row with links on left and explore cue on bottom right */
 .proj-bottom-row {
   display: flex;
   align-items: center;
@@ -116,7 +117,7 @@
   color: var(--signal);
 }
 
-/* Complexity / Difficulty badge placed on bottom right */
+/* Complexity / Difficulty badge placed on top right */
 .difficulty {
   font-family: var(--f-mono);
   font-size: 11px;

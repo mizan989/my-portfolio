@@ -245,12 +245,12 @@
         card.setAttribute('data-project', projId);
       }
 
-      const topRow = card.querySelector('.proj-top-row');
-      if (topRow && !topRow.querySelector('.proj-click-cue')) {
+      const bottomRow = card.querySelector('.proj-bottom-row');
+      if (bottomRow && !bottomRow.querySelector('.proj-click-cue')) {
         const cue = document.createElement('span');
         cue.className = 'proj-click-cue';
         cue.innerHTML = '<span>explore</span> <span>&rarr;</span>';
-        topRow.appendChild(cue);
+        bottomRow.appendChild(cue);
       }
 
       card.addEventListener('click', (e) => {
