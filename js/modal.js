@@ -22,7 +22,7 @@
         'Row-Level Security (RLS) policies via Supabase Auth & PostgreSQL'
       ],
       tags: ['Next.js', 'React', 'Supabase', 'TypeScript', 'Tailwind', 'PostgreSQL'],
-      github: 'https://github.com/mizan989/LooseNotion.git',
+      github: 'https://github.com/mizan989/LooseNotion-Notion_Clone',
       demo: 'https://loosenotion.vercel.app/',
       icon: '📝',
       screenshot: 'assets/img/loosenotion.png'
@@ -43,7 +43,7 @@
         'Automated executive PDF security reports with mitigation advisories'
       ],
       tags: ['Python', 'Flask', 'Nmap', 'Docker', 'CVE Mapping', 'ReportLab'],
-      github: 'https://github.com/mizan989/CyberSentinel.git',
+      github: 'https://github.com/mizan989/CyberSentinel-Vulnerability_Scanner',
       demo: 'https://cybersentinel-mizan.onrender.com/',
       icon: '🛡️',
       screenshot: 'assets/img/cybersentinel.png'
@@ -64,7 +64,7 @@
         'Built-in breach detection, password strength analyzer, and auto-lock'
       ],
       tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'AES-256', 'Argon2id'],
-      github: 'https://github.com/mizan989/novault.git',
+      github: 'https://github.com/mizan989/NoVAult-Password_Manager',
       demo: 'https://novault.vercel.app/',
       icon: '🔐',
       screenshot: 'assets/img/novault.png'
@@ -85,8 +85,8 @@
         'Responsive keyboard input support with sanitized Math.js evaluation'
       ],
       tags: ['React', 'Vite', 'Tailwind', 'Math.js', 'LocalStorage'],
-      github: 'https://github.com/mizan989/CalcVerse.git',
-      demo: 'https://mizan989.github.io/CalcVerse/',
+      github: 'https://github.com/mizan989/CalcVerse-Scientific_Calculator',
+      demo: 'https://mizan989.github.io/CalcVerse-Scientific_Calculator/',
       icon: '🧮',
       screenshot: 'assets/img/calcverse.png'
     },
@@ -106,7 +106,7 @@
         'Zero API key friction powered by the open-source Open-Meteo API'
       ],
       tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Open-Meteo API'],
-      github: 'https://github.com/mizan989/Skylio.git',
+      github: 'https://github.com/mizan989/Skylio-Weather_App',
       demo: 'https://skylio.vercel.app/',
       icon: '🌤️',
       screenshot: 'assets/img/skylio.png'
