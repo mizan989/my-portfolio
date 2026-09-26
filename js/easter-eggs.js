@@ -45,6 +45,11 @@
       window.location.href = 'privacy.html';
       return 'Navigating to Privacy Policy…';
     },
+    tracesearch: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('tracesearch');
+      return 'Opening TraceSearch details…';
+    },
     loosenotion: () => {
       close();
       if (window.openProjectModal) window.openProjectModal('loosenotion');

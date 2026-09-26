@@ -7,9 +7,30 @@
   'use strict';
 
   const PROJECTS_DATA = {
+    tracesearch: {
+      id: 'tracesearch',
+      index: '01 / TraceSearch',
+      title: 'TraceSearch',
+      subtitle: 'Autonomous AI Web Research & Evidence-Tracing Engine',
+      difficulty: 'Advanced',
+      diffClass: 'diff-advanced',
+      category: 'AI & Research',
+      overview: 'Autonomous AI web research and evidence-tracing engine that searches the live web, cross-references sources with Google Gemini, detects conflicting narratives, and grounds every finding in an interactive, verifiable evidence trail.',
+      features: [
+        'Multi-query decomposition via SerpApi to retrieve multi-angle, balanced web sources',
+        'Verifiable claim-to-source grounding linking key findings directly to primary URLs',
+        'Interactive evidence trace map with uncertainty & narrative divergence detection'
+      ],
+      tags: ['Next.js 15', 'React 19', 'TypeScript', 'Google Gemini', 'SerpApi', 'Tailwind CSS'],
+      github: 'https://github.com/mizan989/TraceSearch-AI_Researcher',
+      demo: 'https://trace-search.vercel.app/',
+      icon: '🔍',
+      screenshot: 'assets/img/tracesearch.png'
+    },
+
     loosenotion: {
       id: 'loosenotion',
-      index: '01 / LooseNotion',
+      index: '02 / LooseNotion',
       title: 'LooseNotion',
       subtitle: 'Full-Stack Collaborative Workspace & Document Editor',
       difficulty: 'Advanced',
@@ -30,7 +51,7 @@
 
     cybersentinel: {
       id: 'cybersentinel',
-      index: '02 / CyberSentinel',
+      index: '03 / CyberSentinel',
       title: 'CyberSentinel',
       subtitle: 'Automated Network Vulnerability Scanner & CVE Reporter',
       difficulty: 'Intermediate',
@@ -51,7 +72,7 @@
 
     novault: {
       id: 'novault',
-      index: '03 / NoVAult',
+      index: '04 / NoVAult',
       title: 'NoVAult',
       subtitle: 'Zero-Knowledge Client-Side Encrypted Password Manager',
       difficulty: 'Intermediate',
@@ -72,7 +93,7 @@
 
     calcverse: {
       id: 'calcverse',
-      index: '04 / CalcVerse',
+      index: '05 / CalcVerse',
       title: 'CalcVerse',
       subtitle: 'Modern Responsive Scientific Calculator & Tape',
       difficulty: 'Beginner',
@@ -93,7 +114,7 @@
 
     skylio: {
       id: 'skylio',
-      index: '05 / Skylio',
+      index: '06 / Skylio',
       title: 'Skylio',
       subtitle: 'Real-Time Meteorological Telemetry & Horizon Theming',
       difficulty: 'Beginner',
@@ -237,11 +258,12 @@
     cards.forEach((card, idx) => {
       let projId = card.getAttribute('data-project');
       if (!projId) {
-        if (idx === 0) projId = 'loosenotion';
-        else if (idx === 1) projId = 'cybersentinel';
-        else if (idx === 2) projId = 'novault';
-        else if (idx === 3) projId = 'calcverse';
-        else if (idx === 4) projId = 'skylio';
+        if (idx === 0) projId = 'tracesearch';
+        else if (idx === 1) projId = 'loosenotion';
+        else if (idx === 2) projId = 'cybersentinel';
+        else if (idx === 3) projId = 'novault';
+        else if (idx === 4) projId = 'calcverse';
+        else if (idx === 5) projId = 'skylio';
         card.setAttribute('data-project', projId);
       }
 
