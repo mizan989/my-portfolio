@@ -142,8 +142,48 @@
 .contact-socials{
   display:flex;
   align-items:center;
-  gap:24px;
+  gap:12px;
   flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.contact-social-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:rgba(255, 255, 255, 0.03);
+  border:1px solid var(--night-line);
+  color:var(--night-soft);
+  text-decoration:none;
+  position:relative;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+
+.contact-social-btn svg{
+  width:20px;
+  height:20px;
+  display:block;
+  transition:transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.contact-social-btn:hover{
+  background:rgba(51, 85, 255, 0.12);
+  border-color:var(--signal);
+  color:#ffffff;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px -4px rgba(51, 85, 255, 0.35);
+}
+
+.contact-social-btn:hover svg{
+  transform:scale(1.1);
+  color:#ffffff;
+}
+
+.contact-social-btn:active{
+  transform:translateY(-1px) scale(0.96);
 }
 
 .contact-social-link{
@@ -414,6 +454,51 @@
   opacity: 1;
   transform: translate(2px, -2px);
   color: var(--signal);
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--night-line);
+  color: var(--night-soft);
+  text-decoration: none;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.footer-social-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.footer-social-btn:hover {
+  background: rgba(51, 85, 255, 0.12);
+  border-color: var(--signal);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -3px rgba(51, 85, 255, 0.35);
+}
+
+.footer-social-btn:hover svg {
+  transform: scale(1.1);
+  color: #ffffff;
+}
+
+.footer-social-btn:active {
+  transform: translateY(0) scale(0.96);
 }
 
 /* --- Divider --- */

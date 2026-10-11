@@ -7,9 +7,30 @@
   'use strict';
 
   const PROJECTS_DATA = {
+    mola: {
+      id: 'mola',
+      index: '01 / Mola',
+      title: 'Mola',
+      subtitle: 'Evidence-Based Web Auditing & Telemetry Engine for Developers',
+      difficulty: 'Advanced',
+      diffClass: 'diff-advanced',
+      category: 'Developer Tooling & Security',
+      overview: 'Evidence-based web auditing and HTTP telemetry engine that inspects public URLs without arbitrary vanity scores, delivering concrete technical observations across security headers, TTFB latency, SEO, accessibility, and AI-ready issues.md exports.',
+      features: [
+        'SSRF-hardened network pipeline blocking private IP ranges, cloud metadata, and DNS rebinding',
+        'Deep telemetry and multi-engine audit: Security headers, TTFB latency benchmarks, heading hierarchy, and a11y checks',
+        'Deterministic finding model with before/after rescan diffing and one-click AI-ready issues.md exports'
+      ],
+      tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'SSRF Hardened', 'Node.js'],
+      github: 'https://github.com/mizan989/Mola-Web_Auditor',
+      demo: 'https://mola.antideploy.app',
+      icon: '🛡️',
+      screenshot: 'assets/img/mola.png'
+    },
+
     tracesearch: {
       id: 'tracesearch',
-      index: '01 / TraceSearch',
+      index: '02 / TraceSearch',
       title: 'TraceSearch',
       subtitle: 'Autonomous AI Web Research & Evidence-Tracing Engine',
       difficulty: 'Advanced',
@@ -30,7 +51,7 @@
 
     loosenotion: {
       id: 'loosenotion',
-      index: '02 / LooseNotion',
+      index: '03 / LooseNotion',
       title: 'LooseNotion',
       subtitle: 'Full-Stack Collaborative Workspace & Document Editor',
       difficulty: 'Advanced',
@@ -51,7 +72,7 @@
 
     cybersentinel: {
       id: 'cybersentinel',
-      index: '03 / CyberSentinel',
+      index: '04 / CyberSentinel',
       title: 'CyberSentinel',
       subtitle: 'Automated Network Vulnerability Scanner & CVE Reporter',
       difficulty: 'Intermediate',
@@ -72,7 +93,7 @@
 
     novault: {
       id: 'novault',
-      index: '04 / NoVAult',
+      index: '05 / NoVAult',
       title: 'NoVAult',
       subtitle: 'Zero-Knowledge Client-Side Encrypted Password Manager',
       difficulty: 'Intermediate',
@@ -89,27 +110,6 @@
       demo: 'https://novault.vercel.app/',
       icon: '🔐',
       screenshot: 'assets/img/novault.png'
-    },
-
-    calcverse: {
-      id: 'calcverse',
-      index: '05 / CalcVerse',
-      title: 'CalcVerse',
-      subtitle: 'Modern Responsive Scientific Calculator & Tape',
-      difficulty: 'Beginner',
-      diffClass: 'diff-beginner',
-      category: 'Web Utility',
-      overview: 'Aesthetic scientific calculator application with algebraic expression parsing, persistent calculation history tape, and custom themes.',
-      features: [
-        'Full scientific suite: Trigonometry, logarithms, factorials, constants',
-        'Persistent calculation history roll with 1-click recall into equation',
-        'Responsive keyboard input support with sanitized Math.js evaluation'
-      ],
-      tags: ['React', 'Vite', 'Tailwind', 'Math.js', 'LocalStorage'],
-      github: 'https://github.com/mizan989/CalcVerse-Scientific_Calculator',
-      demo: 'https://mizan989.github.io/CalcVerse-Scientific_Calculator/',
-      icon: '🧮',
-      screenshot: 'assets/img/calcverse.png'
     },
 
     skylio: {
@@ -258,11 +258,11 @@
     cards.forEach((card, idx) => {
       let projId = card.getAttribute('data-project');
       if (!projId) {
-        if (idx === 0) projId = 'tracesearch';
-        else if (idx === 1) projId = 'loosenotion';
-        else if (idx === 2) projId = 'cybersentinel';
-        else if (idx === 3) projId = 'novault';
-        else if (idx === 4) projId = 'calcverse';
+        if (idx === 0) projId = 'mola';
+        else if (idx === 1) projId = 'tracesearch';
+        else if (idx === 2) projId = 'loosenotion';
+        else if (idx === 3) projId = 'cybersentinel';
+        else if (idx === 4) projId = 'novault';
         else if (idx === 5) projId = 'skylio';
         card.setAttribute('data-project', projId);
       }

@@ -45,6 +45,11 @@
       window.location.href = 'privacy.html';
       return 'Navigating to Privacy Policy…';
     },
+    mola: () => {
+      close();
+      if (window.openProjectModal) window.openProjectModal('mola');
+      return 'Opening Mola details…';
+    },
     tracesearch: () => {
       close();
       if (window.openProjectModal) window.openProjectModal('tracesearch');
@@ -64,11 +69,6 @@
       close();
       if (window.openProjectModal) window.openProjectModal('novault');
       return 'Opening NoVAult details…';
-    },
-    calcverse: () => {
-      close();
-      if (window.openProjectModal) window.openProjectModal('calcverse');
-      return 'Opening CalcVerse details…';
     },
     skylio: () => {
       close();

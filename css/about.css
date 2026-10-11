@@ -33,7 +33,7 @@
 .about-text p .hl{ color:var(--ink); font-weight:600; }
 
 .about-meta{
-  display:grid; grid-template-columns:repeat(3,auto); gap:40px;
+  display:flex; flex-wrap:wrap; gap:48px;
   margin-top:36px; padding-top:32px; border-top:1px solid var(--card-line);
 }
 .about-meta div{ font-family:var(--f-mono); }
