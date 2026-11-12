@@ -11,6 +11,11 @@ export const metadata: Metadata = {
       "Building scalable web applications, zero-knowledge security tools, and resilient systems.",
     type: "website",
   },
+  icons: {
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
+  },
 };
 
 export const viewport: Viewport = {
