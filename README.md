@@ -137,9 +137,9 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser to explo
 
 ### 2. Featured Work (`Work.tsx`)
 - **3D Tilt Phone Mockups** — Interactive `iphone.tsx` frames with pointer-tracked 3D rotation, glare reflection, and multi-image screenshot carousels for:
-  - **CyberSentinel** (`CyberSentinel1.jpg` – `CyberSentinel6.jpg`)
-  - **NoVAult** (`NoVAult1.jpg` – `NoVAult6.jpg`)
-  - **LooseNotion** (`LooseNotion1.jpg` – `LooseNotion6.jpg`)
+  - **CyberSentinel** (`CyberSentinel1.webp` – `CyberSentinel6.webp`)
+  - **NoVAult** (`NoVAult1.webp` – `NoVAult6.webp`)
+  - **LooseNotion** (`LooseNotion1.webp` – `LooseNotion6.webp`)
 
 ### 3. More Projects, Journey & Skills (`MoreProjects.tsx`, `Publications.tsx`, `Services.tsx`)
 - **More Projects** — Highlight cards linking to additional repositories including **TraceSearch AI** and **Skylio**.

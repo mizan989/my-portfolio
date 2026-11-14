@@ -1414,6 +1414,7 @@ html.lenis, html.lenis body {
         align-items: center;
         background: var(--ink);
         border-top: 1px solid var(--line);
+        padding: clamp(2rem, 3.5vh, 3.5rem) 0;
       }
       .panel::before {
         content: "";
@@ -1431,10 +1432,13 @@ html.lenis, html.lenis body {
       .panel-grid {
         position: relative;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(1.5rem, 4vw, 4rem);
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        gap: clamp(1.5rem, 3.5vw, 3.5rem);
         align-items: center;
         width: 100%;
+      }
+      .panel.flip .panel-grid {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
       }
       .panel.flip .panel-visual {
         order: 2;
@@ -1444,7 +1448,7 @@ html.lenis, html.lenis body {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: clamp(440px, 60vh, 600px);
+        min-height: clamp(520px, 68vh, 760px);
         perspective: 1200px;
       }
       .panel-bgmark {
@@ -1480,7 +1484,8 @@ html.lenis, html.lenis body {
       }
       .phone {
         position: relative;
-        width: clamp(210px, 21.5vw, 265px);
+        width: clamp(320px, 25vw, 360px);
+        max-width: 100%;
         aspect-ratio: 433 / 882;
         will-change: transform;
       }
@@ -1606,6 +1611,20 @@ html.lenis, html.lenis body {
         object-fit: contain;
         object-position: center center;
       }
+      .phone[data-shots="novault"] .ph-screen {
+        background: #ffffff;
+      }
+      .phone[data-shots="novault"] .ph-shot {
+        object-fit: contain;
+        object-position: center center;
+      }
+      .phone[data-shots="loosenotion"] .ph-screen {
+        background: #131315;
+      }
+      .phone[data-shots="loosenotion"] .ph-shot {
+        object-fit: contain;
+        object-position: center center;
+      }
       .ph-shot.on {
         opacity: 1;
         animation: shotzoom 3.1s linear forwards;
@@ -1700,8 +1719,8 @@ html.lenis, html.lenis body {
         font-size: 1rem;
         color: var(--ash);
         line-height: 1.7;
-        margin-bottom: 1.5rem;
-        max-width: 48ch;
+        margin-bottom: 1.4rem;
+        max-width: 58ch;
       }
       .panel-tags {
         display: flex;
@@ -2288,12 +2307,16 @@ html.lenis, html.lenis body {
         .about-portrait {
           max-width: 340px;
         }
-        .panel-grid {
+        .panel-grid,
+        .panel.flip .panel-grid {
           grid-template-columns: 1fr;
           gap: 1.5rem;
         }
         .panel.flip .panel-visual {
           order: 0;
+        }
+        .phone {
+          width: clamp(210px, 21.5vw, 265px);
         }
         .panel {
           min-height: auto;
