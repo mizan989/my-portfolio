@@ -1432,13 +1432,13 @@ html.lenis, html.lenis body {
       .panel-grid {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-        gap: clamp(1.5rem, 3.5vw, 3.5rem);
+        grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+        gap: clamp(1.5rem, 3vw, 3rem);
         align-items: center;
         width: 100%;
       }
       .panel.flip .panel-grid {
-        grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+        grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
       }
       .panel.flip .panel-visual {
         order: 2;
@@ -1448,7 +1448,7 @@ html.lenis, html.lenis body {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: clamp(520px, 68vh, 760px);
+        min-height: clamp(480px, 64vh, 700px);
         perspective: 1200px;
       }
       .panel-bgmark {
@@ -1474,6 +1474,7 @@ html.lenis, html.lenis body {
         display: flex;
         flex-direction: column;
         align-items: center;
+        width: 100%;
       }
       .phone-float {
         position: relative;
@@ -1484,7 +1485,7 @@ html.lenis, html.lenis body {
       }
       .phone {
         position: relative;
-        width: clamp(320px, 25vw, 360px);
+        width: clamp(270px, 23.5vw, 315px);
         max-width: 100%;
         aspect-ratio: 433 / 882;
         will-change: transform;
@@ -1720,7 +1721,7 @@ html.lenis, html.lenis body {
         color: var(--ash);
         line-height: 1.7;
         margin-bottom: 1.4rem;
-        max-width: 58ch;
+        max-width: 62ch;
       }
       .panel-tags {
         display: flex;
