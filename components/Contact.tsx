@@ -5,7 +5,8 @@ import gsap from "gsap";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-
+  const [error, setError] = useState(false);
+  
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status !== "idle") return;
@@ -14,17 +15,19 @@ export default function Contact() {
     const formData = new FormData(form);
     setStatus("sending");
 
-    try {
-      await fetch("https://formspree.io/f/mqerdqpk", {
+        try {
+      const res = await fetch("https://formspree.io/f/mqerdqpk", {
         method: "POST",
         body: formData,
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: "application/json" },
       });
+      if (!res.ok) throw new Error();
+      setError(false);
     } catch {
-      // Fallback to confirmation UI even if offline
-    }
+      setError(true);
+      setStatus("idle");
+      return;
+        }
 
     gsap.to(form, {
       opacity: 0,
