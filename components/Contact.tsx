@@ -116,7 +116,7 @@ export default function Contact() {
               <form
                 className="form"
                 id="contact-form"
-                noValidate
+                
                 onSubmit={handleSubmit}
               >
                 <div className="f-row">
@@ -159,6 +159,9 @@ export default function Contact() {
                     required
                   ></textarea>
                 </div>
+                  {error && (
+                  <p role="alert">Couldn&apos;t send. Try again or email me directly.</p>
+                )}
                 <button
                   type="submit"
                   className="f-submit anim"
