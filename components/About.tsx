@@ -65,7 +65,7 @@ export default function About() {
                     data-count="20"
                     data-suffix="+"
                   >
-                    0
+                  20+
                   </div>
                   <div className="mono" style={{ marginTop: "0.3rem" }}>
                     Public repositories
