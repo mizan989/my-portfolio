@@ -76,7 +76,7 @@ export default function Publications() {
           <div className="publication-copy">
             <div className="publication-type">Education · 2021 – Ongoing</div>
             <h3 className="publication-title">
-              B.Com in Accountancy &amp; Finance and Business Administration
+            B.Com in Accountancy &amp; Finance
             </h3>
             <p className="publication-journal">
               Acharya Jagdish Chandra Bose College · Aliah University
